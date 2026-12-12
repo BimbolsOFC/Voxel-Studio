@@ -1,3 +1,5 @@
+> **Public preview:** [Voxel Studio 1.3.0 Preview 1](https://github.com/BimbolsOFC/Voxel-Studio/releases/tag/v1.3.0-preview.1). Unsigned prerelease; full upgrade and physical hardware acceptance remain incomplete. Stable updater feed remains v1.2.4. [Publication verification](docs/inspiration-2026-12-12/PUBLICATION.json).
+
 > New: VTuber / Username / Minecraft modes. See [standalone camera nametag usage, OBS setup and verification limits](docs/inspiration-2026-12-12/README.md). Local unsigned development candidate; full upgrade remains incomplete.
 
 # Voxel Studio 1.3.0 — Minecraft Motion Capture

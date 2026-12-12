@@ -1,0 +1,115 @@
+{
+  "status": "published-and-verified",
+  "repository": "https://github.com/BimbolsOFC/Voxel-Studio",
+  "release": "https://github.com/BimbolsOFC/Voxel-Studio/releases/tag/v1.3.0-preview.1",
+  "tag": "v1.3.0-preview.1",
+  "releaseId": 479495496,
+  "targetCommit": "fa12831ffba42537ae9d2d1b9cbb027f78b5ef45",
+  "prerelease": true,
+  "stableLatest": "v1.2.4",
+  "assets": [
+    {
+      "name": "Voxel-Studio-Candidate-1.3.0.exe",
+      "size": 120911232,
+      "sha256": "417424cece61f010c66c96e395e52c710dcd82d6066493390ccdb90783da117f",
+      "url": "https://github.com/BimbolsOFC/Voxel-Studio/releases/download/v1.3.0-preview.1/Voxel-Studio-Candidate-1.3.0.exe",
+      "id": 870219299
+    },
+    {
+      "name": "voxel-capture-fabric-26.2-1.3.0.jar",
+      "size": 89613,
+      "sha256": "66793ced4cf0f924e4819de70f4c2737e36a13d146e2aab36b38147695b7aaeb",
+      "url": "https://github.com/BimbolsOFC/Voxel-Studio/releases/download/v1.3.0-preview.1/voxel-capture-fabric-26.2-1.3.0.jar",
+      "id": 870219288
+    },
+    {
+      "name": "voxel-capture-fabric-26.3-1.3.0.jar",
+      "size": 89604,
+      "sha256": "fd010a53d95e8b6dc6ecc5dd995bd7f6430ae57abc4510c2aa5249fdec4499d9",
+      "url": "https://github.com/BimbolsOFC/Voxel-Studio/releases/download/v1.3.0-preview.1/voxel-capture-fabric-26.3-1.3.0.jar",
+      "id": 870219289
+    },
+    {
+      "name": "VoxelStudio-1.3.0-preview.1-Source.zip",
+      "size": 27532825,
+      "sha256": "d4d6f38200bba4ab5c2d841fd8df15a3479edd772bcacfe9488ac08a7a17cf28",
+      "url": "https://github.com/BimbolsOFC/Voxel-Studio/releases/download/v1.3.0-preview.1/VoxelStudio-1.3.0-preview.1-Source.zip",
+      "id": 870219372
+    },
+    {
+      "name": "VoxelStudio-Presentation.pptx",
+      "size": 619109,
+      "sha256": "9b0debe2a6d374e4034020a0f8f9178ea37ce157c0b8f02d365688a1b8a0d5ee",
+      "url": "https://github.com/BimbolsOFC/Voxel-Studio/releases/download/v1.3.0-preview.1/VoxelStudio-Presentation.pptx",
+      "id": 870219367
+    },
+    {
+      "name": "VoxelStudio-Presentation.pdf",
+      "size": 1068888,
+      "sha256": "125900f42e5e3991f4f62f202084123421020640b340e4902624215011ee2a64",
+      "url": "https://github.com/BimbolsOFC/Voxel-Studio/releases/download/v1.3.0-preview.1/VoxelStudio-Presentation.pdf",
+      "id": 870219862
+    },
+    {
+      "name": "Presentation-Notes.md",
+      "size": 18273,
+      "sha256": "43a1de566eeec50fc9483dd4546d51781127be310d300a046535661743619f27",
+      "url": "https://github.com/BimbolsOFC/Voxel-Studio/releases/download/v1.3.0-preview.1/Presentation-Notes.md",
+      "id": 870220104
+    },
+    {
+      "name": "THIRD_PARTY_NOTICES.md",
+      "size": 21176,
+      "sha256": "7a82f194e7ecd9b6824088009bd8cd739c736700c540f3da559880908e31e2bc",
+      "url": "https://github.com/BimbolsOFC/Voxel-Studio/releases/download/v1.3.0-preview.1/THIRD_PARTY_NOTICES.md",
+      "id": 870220185
+    },
+    {
+      "name": "SHA256SUMS-1.3.0-preview.1.txt",
+      "size": 784,
+      "sha256": "da2644bfd0da675d296f1f3af5d6ea4b7351069400b53eb41b43930b9a827378",
+      "url": "https://github.com/BimbolsOFC/Voxel-Studio/releases/download/v1.3.0-preview.1/SHA256SUMS-1.3.0-preview.1.txt",
+      "id": 870220287
+    }
+  ],
+  "publicChecks": [
+    {
+      "name": "Voxel-Studio-Candidate-1.3.0.exe",
+      "anonymousDownloadStatus": 200
+    },
+    {
+      "name": "voxel-capture-fabric-26.2-1.3.0.jar",
+      "anonymousDownloadStatus": 200
+    },
+    {
+      "name": "voxel-capture-fabric-26.3-1.3.0.jar",
+      "anonymousDownloadStatus": 200
+    },
+    {
+      "name": "VoxelStudio-1.3.0-preview.1-Source.zip",
+      "anonymousDownloadStatus": 200
+    },
+    {
+      "name": "VoxelStudio-Presentation.pptx",
+      "anonymousDownloadStatus": 200
+    },
+    {
+      "name": "VoxelStudio-Presentation.pdf",
+      "anonymousDownloadStatus": 200
+    },
+    {
+      "name": "Presentation-Notes.md",
+      "anonymousDownloadStatus": 200
+    },
+    {
+      "name": "THIRD_PARTY_NOTICES.md",
+      "anonymousDownloadStatus": 200
+    },
+    {
+      "name": "SHA256SUMS-1.3.0-preview.1.txt",
+      "anonymousDownloadStatus": 200
+    }
+  ],
+  "fullUpgradeComplete": false,
+  "signedInstaller": false
+}
