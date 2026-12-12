@@ -1,0 +1,2 @@
+import DiagnosticsCenter from './components/DiagnosticsCenter';
+export default function SafeMode(){return <main className="safe-mode"><h1>Voxel Studio · Safe mode</h1><p>Imported assets, tracking, OBS control, Minecraft connections, global hotkeys and automatic updates are disabled. Saved profiles and assets are left untouched.</p><DiagnosticsCenter/><p>Close this window and launch Voxel Studio normally to return to your studio. Remove --voxel-safe-mode from the shortcut if it was added there.</p></main>;}

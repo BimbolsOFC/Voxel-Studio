@@ -1,0 +1,3 @@
+import {useEffect,useState} from 'react';
+export interface CharacterFrame {instanceId:string;at:number;png:string;transparent:boolean}
+export default function MinecraftFrame({frame,overlay=false}:{frame?:CharacterFrame;overlay?:boolean}){const [now,setNow]=useState(Date.now());useEffect(()=>{const t=setInterval(()=>setNow(Date.now()),500);return()=>clearInterval(t);},[]);const valid=frame&&now-frame.at<2500;return <div className={'minecraft-frame '+(overlay?'mc-output':'')} style={{background:frame?.transparent?'transparent':undefined}}>{valid?<img src={'data:image/png;base64,'+frame.png} alt="Live isolated Minecraft character"/>:!overlay&&<p>Open the isolated recording studio in Minecraft to preview your current character.</p>}</div>;}

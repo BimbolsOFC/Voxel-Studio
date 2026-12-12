@@ -1,0 +1,13 @@
+package studio.voxel.capture;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+import java.util.*;
+public class GameplayTransitionsTest {
+ private static GameplayTransitions.Observation o(int id,float health,boolean dead,boolean water,boolean sleep,int diamonds,String dim,String biome,boolean active){return new GameplayTransitions.Observation(id,health,dead,water,sleep,diamonds,dim,biome,active);}
+ private static GameplayTransitions.Observation normal(){return o(1,20,false,false,false,0,"minecraft:overworld","minecraft:plains",true);}
+ @Test void firstJoinAndSteadyStateDoNotInventEvents(){var t=new GameplayTransitions();assertTrue(t.step(normal(),0).isEmpty());assertTrue(t.step(normal(),1000).isEmpty());t.reset();assertTrue(t.step(normal(),2000).isEmpty());}
+ @Test void transitionsCoverDamageDeathRespawnAndObservableInventoryGain(){var t=new GameplayTransitions();t.step(normal(),0);assertEquals("damage",t.step(o(1,10,false,false,false,0,"minecraft:overworld","minecraft:plains",true),50).getFirst().name());var death=t.step(o(1,0,true,false,false,0,"minecraft:overworld","minecraft:plains",true),100).stream().map(GameplayTransitions.Event::name).toList();assertTrue(death.contains("death"));assertTrue(t.step(o(2,20,false,false,false,1,"minecraft:overworld","minecraft:plains",true),200).stream().map(GameplayTransitions.Event::name).toList().containsAll(List.of("respawn","diamonds")));}
+ @Test void enteringWaterSleepDimensionAndBiomeAreEdges(){var t=new GameplayTransitions();t.step(normal(),0);var changed=o(1,20,false,true,true,0,"minecraft:the_nether","minecraft:nether_wastes",true);var events=t.step(changed,50).stream().map(GameplayTransitions.Event::name).toList();assertEquals(Set.of("water","sleep","dimension","biome"),Set.copyOf(events));assertTrue(t.step(changed,100).isEmpty());}
+ @Test void afkAndResumeAreEmittedOnceAndUseLocalTime(){var t=new GameplayTransitions();t.step(normal(),0);var still=o(1,20,false,false,false,0,"minecraft:overworld","minecraft:plains",false);assertTrue(t.step(still,59999).isEmpty());assertEquals("afk",t.step(still,60000).getFirst().name());assertTrue(t.step(still,61000).isEmpty());assertEquals("resume",t.step(normal(),62000).getFirst().name());assertTrue(t.step(normal(),63000).isEmpty());}
+ @Test void proceduralAnimationsExpireAndRemainFinite(){assertEquals(0,VisualAnimation.angles("Wave","rightArm",1000,6000).length());assertTrue(VisualAnimation.angles("Wave","rightArm",1000,2000).x< -1);for(String clip:List.of("Wave","Dance","Laugh","Surprise"))for(String bone:MotionState.BONES)for(long time:new long[]{1000,1300,2000,4999}){var v=VisualAnimation.angles(clip,bone,1000,time);assertTrue(v.isFinite());assertTrue(v.length()<4);}}
+}

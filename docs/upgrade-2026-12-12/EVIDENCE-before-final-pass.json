@@ -1,0 +1,180 @@
+{
+  "date": "2026-12-12",
+  "status": "local unsigned candidate, full upgrade incomplete, unpublished",
+  "applicationTests": 114,
+  "nodeTests": 51,
+  "typescript": "pass",
+  "productionBuild": "pass",
+  "browser": {
+    "scenes-browser.log": {
+      "checks": [
+        "two real scene presets save independently with a Blob background in local IndexedDB",
+        "one-step undo/redo restores real background bytes, camera and the authenticated output asset state",
+        "saved scene settings and background survive a real renderer reload",
+        "paired phone sceneNext receives actual confirmation and changes the shared output state",
+        "configurable scene hotkey switches presets while ordinary text entry remains guarded",
+        "storage failure surfaces honestly, releases busy state and preserves existing presets"
+      ],
+      "cameraOpened": false,
+      "microphoneOpened": false,
+      "limitations": "Browser/IndexedDB/output transport verification only. No physical phone, camera or actual OBS application opened."
+    },
+    "phone-browser-fixed.log": {
+      "checks": [
+        "rear camera/FPS/resolution reach real capture scheduling; unmirrored preview",
+        "wake-lock releases hidden and reacquires visible",
+        "real authenticated WebSocket reconnect retains capture controls and measures RTT",
+        "actual studio revocation stops camera and releases wake lock",
+        "preferences restore after reload, authorization does not",
+        "front camera uses mirrored preview; stop releases resources",
+        "phone landscape layout fits viewport"
+      ],
+      "limitation": "Camera frames, inference and wake-lock platform API are simulated. Pairing, HTTPS relay, WebSocket reconnect, RTT and revocation use the real local implementation."
+    },
+    "deck-browser-stage2.log": {
+      "checks": [
+        "paired expression command changes actual studio state and authenticated output state",
+        "phone framing command changes the desktop camera control",
+        "Minecraft camera preference reaches the real shared output packet",
+        "mute command updates actual saved studio configuration",
+        "missing presets produce an honest actionable failure",
+        "recenter runs a real three-second capture and rejects absent camera samples",
+        "edited labels, icons, actions and ordering drive real studio actions and persist",
+        "temporary disconnect rejects commands instead of queuing or replaying them",
+        "studio revocation removes phone controls"
+      ],
+      "limitations": "No physical camera/microphone/phone or Minecraft world opened. Camera preferences were verified in actual UI/output state, not in-game rendering. Recenter correctly rejected missing samples."
+    },
+    "expression-render-browser.log": {
+      "checks": [
+        "forced-open mouth editor expands without camera data",
+        "closed override clears previously expanded pixels",
+        "manual smile uses original skin colors inside its configured mouth region",
+        "speaking mouth remains open while smiling"
+      ],
+      "physicalCamera": false
+    }
+  },
+  "native": {
+    "result": "PASS",
+    "bridge": {
+      "version": "1.3.0",
+      "node": "undefined",
+      "hasInstaller": true
+    },
+    "packaged": {
+      "appVersion": "1.3.0",
+      "packageName": "voxel-studio",
+      "jars": [
+        {
+          "version": "26.2",
+          "file": "voxel-capture-fabric-26.2-1.3.0.jar",
+          "size": 89224,
+          "hash": "4ebb01f08d6849cb58e06b893f285736f2e87e95315160bca7a26809ec434f0c",
+          "expected": "4ebb01f08d6849cb58e06b893f285736f2e87e95315160bca7a26809ec434f0c"
+        },
+        {
+          "version": "26.3",
+          "file": "voxel-capture-fabric-26.3-1.3.0.jar",
+          "size": 89216,
+          "hash": "8028de0b1b44739bc8c063fa86cb30029552b149c7ca1289910b20b047d10aa1",
+          "expected": "8028de0b1b44739bc8c063fa86cb30029552b149c7ca1289910b20b047d10aa1"
+        },
+        {
+          "version": "1.21.1",
+          "file": "voxel-capture-fabric-1.21.1-1.3.0.jar",
+          "size": 47279,
+          "hash": "46125a0816106dbb706adbe53034f37c26c2007e4b88de8966bd4defae71a665",
+          "expected": "46125a0816106dbb706adbe53034f37c26c2007e4b88de8966bd4defae71a665"
+        }
+      ]
+    },
+    "migration": {
+      "name": "Recovered fixture",
+      "gainsDefaulted": true,
+      "offsetPreserved": true,
+      "calibrationPreserved": true,
+      "relaunchSameOrigin": true
+    },
+    "discovery": {
+      "count": 26,
+      "supported": [
+        "26.2",
+        "26.3",
+        "1.21.1"
+      ]
+    },
+    "outputIsolation": {
+      "bridge": "undefined",
+      "node": "undefined"
+    },
+    "windows": [
+      {
+        "output": true,
+        "node": false,
+        "sandbox": true,
+        "contextIsolation": true,
+        "preload": false
+      },
+      {
+        "output": false,
+        "node": false,
+        "sandbox": true,
+        "contextIsolation": true,
+        "preload": false
+      }
+    ],
+    "cameraOpened": false,
+    "microphoneOpened": false,
+    "realInstanceModified": false,
+    "actualInstallerExecuted": false
+  },
+  "presentation": {
+    "slides": 15,
+    "pdf_pages": 15,
+    "native_connectors": 13,
+    "native_table_slides": [
+      9
+    ],
+    "native_text_runs": 184,
+    "notes_with_native_bullets": 15,
+    "pptx_sha256": "6e1c8bbde93f4703f511f315d3aca4cd9f5bdaabda5b26a5c508545fdf1b9696",
+    "pdf_sha256": "e1db06861e0787e13fbaded05a4356751ca4821912ea5a9969404f93146c4a2e",
+    "claims": "Package/notes/PDF decoding verified. PowerPoint and Canva UI import not performed. PDF is a static export of the slide renders."
+  },
+  "artifactHashes": {
+    "release/1.3.0-candidate-20261212-r2/Voxel-Studio-Candidate-1.3.0.exe": {
+      "bytes": 120883482,
+      "sha256": "4f63203d360c9b537cf95a193cd97adf44997f47709428b7790e3ec5b4b36b7b"
+    },
+    "release/1.3.0-candidate-20261212-r2/win-unpacked/Voxel Studio.exe": {
+      "bytes": 210900992,
+      "sha256": "9f35714798ebbd3e17bd34e53cae3fe4365ccb4a520a81a00094f798a03914e8"
+    },
+    "release/1.3.0-candidate-20261212-r2/win-unpacked/resources/app.asar": {
+      "bytes": 41985486,
+      "sha256": "59daf10af7787dc02443958a16393d61bea3fe2c82de600e59adc83c30087d99"
+    }
+  },
+  "rawEvidenceSha256": {
+    "work/upgrade-2026-12-12/final-app-tests.log": "3c28a8e75399991462c7f0761744abc3c2c7dc37e045bdef10cea77ef34d610a",
+    "work/upgrade-2026-12-12/final-node-tests.log": "fb56e9ea22f851fcfdc699b4a7c32474270b506842cc2d13308ecf0f805efc5e",
+    "work/upgrade-2026-12-12/final-build.log": "33a3b23926b8fd6bdcd2be85b21864e228fe396bd8fec2baeaca7494b462f635",
+    "work/upgrade-2026-12-12/final-typescript.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/upgrade-2026-12-12/scenes-browser.log": "1f20fdd8bc1fd7a60dd02cb8a08922967451a73c1ee020d49539268427383ee1",
+    "work/upgrade-2026-12-12/phone-browser-fixed.log": "18bb29fef25333a682a338ef85345cd339a61a576856929f105450b2a9f5165f",
+    "work/upgrade-2026-12-12/deck-browser-stage2.log": "111fb2daa7a1acfe5e8dfee74105e870c83d5393b2287de04a53f1a9f61d2bc4",
+    "work/upgrade-2026-12-12/expression-render-browser.log": "c2fc2cea871001b1ecc8a5eba6dec0afa76cf5e067eed1fc23b2852127fe14c2",
+    "work/upgrade-2026-12-12/native-candidate-final-result.json": "b8502be378d2382e21ec6f6d681e00653a18d43638a7f07ec6687d98eb782d59",
+    "work/upgrade-2026-12-12/candidate-package-r2.log": "c82e025365d5205bfac8a26d622d540ee9a2c82ddc9398b90c39f097405f7a08",
+    "work/upgrade-2026-12-12/presentation-scenes/validation.json": "817049db9d13ee827dd930627dc6a8840a4525d726a74a106df01e3a26f5c14a",
+    "work/upgrade-2026-12-10/fabric-262-render-mods-compatible.log": "2868ef011a2f5f5e16f79287a1a6a7ff0dc9a91be8c331a8891cc81f62cb494d",
+    "work/upgrade-2026-12-10/fabric-263-render-mods.log": "fad1674551194f6121750f30d020881a4e0a1e3d9b9e0845cccd8ca893a703ef"
+  },
+  "limits": [
+    "No real camera/microphone/phone tracking, authored rig, shader pack, gameplay, actual OBS, multiplayer or hardware benchmark verification.",
+    "Native executable QA used a temporary profile; NSIS installation/upgrade was not executed.",
+    "PowerPoint/Canva UI import was not performed."
+  ],
+  "nextImplementation": "Scene object hierarchy/selection and text/image overlays; other original requirements remain in PROGRESS.md."
+}

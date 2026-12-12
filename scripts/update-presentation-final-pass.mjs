@@ -1,0 +1,49 @@
+// Focused second recovery-stage edit of the already updated native PPTX.
+import fs from 'node:fs/promises';import path from 'node:path';import {pathToFileURL} from 'node:url';import {createRequire} from 'node:module';
+const requireRuntime=createRequire(path.join(process.env.RUNTIME_NODE_MODULES,'__runtime__.cjs'));
+const {FileBlob,PresentationFile}=await import(pathToFileURL(requireRuntime.resolve('@oai/artifact-tool')).href);
+const skill=process.env.VOXEL_PRESENTATION_SKILL,{makeSpeakerNotesParagraphs,finalizePresentation}=await import(pathToFileURL(path.join(skill,'container_tools/artifact_tool_utils.mjs')).href);
+const root=process.cwd(),out=path.join(root,'docs/upgrade-2026-12-10/presentation'),source=path.join(root,'docs/upgrade-2026-12-12/presentation-source-before-final-pass.pptx'),build=path.resolve(root,'../../work/final-pass-20261212/presentation');
+await fs.mkdir(path.join(build,'final-r4'),{recursive:true});
+const p=await PresentationFile.importPptx(await FileBlob.load(source));
+const before=await p.inspect({select:'$.slides[*]',include:['id','index','elements.id','elements.kind','elements.name','elements.text','notes.text']});await fs.writeFile(path.join(build,'before.json'),JSON.stringify(before.records,null,2));
+function replace(i,name,from,to){const matches=before.records[i].elements.filter(e=>e.name===name&&e.text===from);if(matches.length!==1)throw Error(`Missing ${name} on slide ${i+1}`);p.resolve(matches[0].id).text.replace(from,to);}
+replace(4,'Feature 3','Avatar com fundo transparente.','Saída limpa e controlo OBS opcional.');
+replace(5,'Rig limit','Dedos e articulações adicionais dependem do modelo e do mapeamento.','Dedos: valores de flexão para camadas CPM; modelos autorais por ensaiar.');
+replace(9,'Skin detail','Skins clássicas e slim, camadas adicionais e acessórios existentes.','Biblioteca com favoritos, pesquisa, filtros e duplicação de avatares.');
+replace(10,'Subtitle','Fonte de navegador autenticada e cenários configuráveis','Cenas, sobreposições e controlo OBS por WebSocket');
+replace(10,'Recording detail','O OBS trata da transmissão e da gravação. Os testes com a aplicação OBS e hardware real continuam pendentes.','Controlo OBS implementado e ensaiado com simulador. OBS real e hardware por validar.');
+replace(12,'Test count','114','136');
+replace(12,'Other evidence','25 testes Java por versão Fabric\nÂngulos simulados: 15°, 30° e 45°','29 testes Java por versão Fabric\nÂngulos simulados: 15°, 30° e 45°');
+replace(13,'Roadmap detail 0','Fabric 26.2/26.3, expressões automáticas e cenas com controlo no telemóvel.','Fabric 26.2/26.3, calibração, cenas, OBS opcional, diagnósticos e modo seguro.');
+replace(13,'Roadmap detail 1','Melhorias de rastreio, editores e consistência das integrações.','Presets de expressões e refinamento de modelos compatíveis.');
+replace(13,'Roadmap detail 2','Controlo OBS avançado, sobreposições e ferramentas adicionais de gravação.','Ferramentas adicionais de gravação e câmara independente, quando viável.');
+const table=p.resolve(before.records[8].elements.find(e=>e.kind==='table').id);table.cells.set(1,1,'Passou, 29 testes');table.cells.set(1,2,'Passou, 29 testes');
+const notes=before.records.map((s,index)=>{const parts=s.notes.text.split('\n\n\nFontes\n');if(parts.length!==2)throw Error('Invalid notes');return {index,cues:parts[0].replace(/^Notas\n/,'').split('\n'),sources:parts[1].split('\n')};});
+notes[4].cues=notes[4].cues.map(c=>c.replace('O controlo direto do OBS continua pendente.','O controlo OBS opcional está implementado. Foi ensaiado através de protocolo e IPC reais contra um simulador local, sem gravar ou transmitir.'));
+notes[5].cues.push('A validação Java já aceita pose só facial e ignora a categoria _neutral do MediaPipe. Dez valores estimados de flexão dos dedos podem alimentar camadas CPM autorais. A escala da imagem é corrigida; modelos CPM físicos e ossos de dedos GLB não foram validados nem são suporte universal.');
+notes[5].sources.push('src/engine/fingers.ts, tests/motion.test.ts e work/final-pass-20261212/cpm-mapping-browser.log.');
+notes[6].cues.push('A calibração corporal sentada/em pé e o neutro facial também recolhem três segundos de amostras novas. A captura facial independente não exige esqueleto. Quatro grupos de testes de interface usam poses simuladas; não constituem validação física.');
+notes[6].sources.push('src/components/CalibrationDialog.tsx, src/engine/calibration.ts e work/final-pass-20261212/calibration-browser.log.');
+notes[9].cues.push('A biblioteca mantém favoritos, pesquisa, filtros e duplicação com transações de metadados e ficheiros. Os atalhos alternam pelo identificador do preset, incluindo nomes iguais. A biblioteca completa não está incluída na exportação do perfil ativo.');
+notes[9].sources.push('src/engine/avatars.ts, src/components/AvatarLibrary.tsx e work/final-pass-20261212/avatars-browser.log.');
+notes[10].cues=notes[10].cues.map(c=>c.replace('Controlo direto da aplicação OBS continua pendente.','Controlo direto OBS opcional: cenas, gravação e transmissão, sem início automático. A palavra-passe fica no processo nativo, com armazenamento Windows cifrado opcional. O Stream Deck aprovado pode enviar estes comandos.'));
+notes[10].cues.push('Seis grupos de ensaio na aplicação Electron verificam o protocolo contra um simulador local, incluindo cifragem Windows real. Não foi aberta uma sessão de gravação ou transmissão num OBS real. Não confundir o simulador com uma validação da aplicação OBS.');
+notes[10].sources.push('electron/obs.cjs, src/components/ObsControl.tsx e work/final-pass-20261212/obs-native-result.json.');
+notes[12].cues[0]='A suíte final da aplicação passou 136 testes. Outros 60 testes Node cobrem transporte, instalador, OBS e segurança. Ambos os companions modernos passaram 29 testes Java; o legado mantém 15. São contagens, sem medições de FPS ou precisão física.';
+notes[12].sources=notes[12].sources.map(c=>c.replace('25 testes Java','29 testes Java'));
+notes[10].cues.push('Uma regressão com respostas atrasadas garante que um evento OBS recente não é substituído por uma consulta de estado anterior. O teste falha contra o módulo arquivado antes da correção e passa com gerações por campo.');
+notes[12].sources.push('work/final-pass-20261212/final-app-tests.log, final-node-tests-native.log, final-typescript.log, final-build.log e relatórios JUnit dos três companions.');
+notes[13].cues=notes[13].cues.map(c=>c.replace('Sobreposições de texto/imagem e outros requisitos do editor continuam por concluir.','Sobreposições de texto/imagem e hierarquia de objetos já estão implementadas, com ensaios reais do renderizador e de armazenamento. Permanecem requisitos de expressões personalizadas, diagnósticos e ferramentas de gravação.'));
+notes[13].cues.push('Os candidatos anteriores são preservados. Esta revisão descreve a funcionalidade implementada, não uma versão final aprovada. Telemóvel físico, OBS real, shader packs, jogo multijogador, atualização instalada e importação na interface Canva/PowerPoint continuam por verificar.');
+notes[12].cues.push('O centro de diagnósticos apresenta CPU/RAM reais da aplicação, memória do sistema e os dados de captura disponíveis. A utilização da GPU aparece como indisponível. O relatório exportado omite nomes, caminhos, URLs, credenciais e dados de captura.');
+notes[13].cues.push('O arranque com --voxel-safe-mode não importa o estúdio normal, nem os modelos guardados. Desativa integrações opcionais e preserva preferências, calibração e ficheiros. Quatro grupos de ensaio nativo verificam o arranque com um modelo inválido de teste e a exportação real do relatório.');
+notes[13].sources.push('work/final-pass-20261212/diagnostics-native-result.json, electron/diagnostics.cjs e src/SafeMode.tsx.');
+for(const n of notes){p.resolve(before.records[n.index].id).speakerNotes.text=makeSpeakerNotesParagraphs({cues:n.cues,sources:n.sources}).map(paragraph=>({...paragraph,runs:paragraph.runs?.map(run=>typeof run==='object'?{...run,run:run.run==='Notes'?'Notas':run.run==='Sources'?'Fontes':run.run}:run)}));}
+await fs.writeFile(path.join(build,'Presentation-Notes.md'),'# Voxel Studio â€” notas do apresentador\n\nEstado local em 12 de dezembro de 2026. NÃ£o foi publicada uma nova versÃ£o.\n\n'+notes.map(n=>`## ${n.index+1}. ${before.records[n.index].elements.find(e=>e.name==='Title')?.text.replaceAll('\n',' ')}\n\n${n.cues.map(c=>'- '+c).join('\n')}\n\nFontes:\n\n${n.sources.map(c=>'- '+c).join('\n')}\n`).join('\n'));
+for(let i=0;i<15;i++){const png=await p.export({slide:p.slides.items[i],format:'png',scale:1});await fs.writeFile(path.join(build,`slide-${String(i+1).padStart(2,'0')}.png`),new Uint8Array(await png.arrayBuffer()));}
+const candidate=path.join(build,'candidate.pptx');await(await PresentationFile.exportPptx(p)).save(candidate);
+const result=await finalizePresentation({workspaceDir:path.resolve(root,'../..'),candidatePath:candidate,finalPath:path.join(build,'final-r4/VoxelStudio-Presentation.pptx'),sourcePresentationPath:source,pythonExecutable:process.env.RUNTIME_PYTHON,integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--cover-role','preserve','--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry','--require-native-table-slide','9'],explicitTotalSlideCount:15,requiredNativeTableOwnerSlides:[9],requiredNativeChartOwnerSlides:[],fontPolicy:{basis:'reference',families:['Arial'],referencePath:source,referenceSha256:(await import('node:crypto')).createHash('sha256').update(await fs.readFile(source)).digest('hex')},verifyArtifactToolImport:true,receiptPath:path.join(build,'validation-r4.json')});console.log(JSON.stringify(result));
+
+
+

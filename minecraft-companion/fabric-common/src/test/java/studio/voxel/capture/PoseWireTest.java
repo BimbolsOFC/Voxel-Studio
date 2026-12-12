@@ -1,0 +1,11 @@
+package studio.voxel.capture;
+import com.google.gson.*;
+import org.junit.jupiter.api.Test;
+import static org.junit.jupiter.api.Assertions.*;
+public class PoseWireTest {
+ @Test void faceOnlyAndFingerPacketsRemainBoundedAndStripModelNeutral(){var p=pose();p.add("rotation",new JsonObject());p.getAsJsonObject("face").addProperty("_neutral",.9);for(int i=0;i<66;i++)p.getAsJsonObject("face").addProperty("channel"+i,.2);var out=PoseWire.sanitize(p);assertTrue(out.getAsJsonObject("rotation").isEmpty());assertFalse(out.getAsJsonObject("face").has("_neutral"));var empty=new JsonObject();empty.add("rotation",new JsonObject());empty.add("face",new JsonObject());assertThrows(IllegalArgumentException.class,()->PoseWire.sanitize(empty));}
+ private static JsonObject pose(){return JsonParser.parseString("{\"rotation\":{\"head\":[0,0,0,1]},\"face\":{\"voxelEyeYLeft\":-0.8}}").getAsJsonObject();}
+ @Test void exporterStripsPrivateMetadataAndPreservesCorrectedPose(){var input=pose();input.addProperty("token","private");input.addProperty("sender","forged");input.addProperty("microphone",1);var out=PoseWire.sanitize(input);assertEquals(3,out.size());assertFalse(out.has("token"));assertFalse(out.has("sender"));assertFalse(out.has("microphone"));assertEquals(1,out.getAsJsonObject("rotation").getAsJsonArray("head").get(3).getAsFloat());assertEquals(-.8f,out.getAsJsonObject("face").get("voxelEyeYLeft").getAsFloat(),.001);}
+ @Test void invalidPacketsFailBeforeUse(){var p=pose();p.getAsJsonObject("rotation").add("head",JsonParser.parseString("[0,0,0,0]"));assertThrows(IllegalArgumentException.class,()->PoseWire.sanitize(p));var f=pose();f.getAsJsonObject("face").addProperty("jawOpen",4);assertThrows(IllegalArgumentException.class,()->PoseWire.sanitize(f));var unknown=pose();unknown.getAsJsonObject("rotation").add("credentials",JsonParser.parseString("[0,0,0,1]"));assertThrows(IllegalArgumentException.class,()->PoseWire.sanitize(unknown));}
+ @Test void onlyNearbyPlayersInTheSameDimensionReceiveMotion(){assertTrue(PoseWire.nearby("overworld","overworld",48*48,48));assertFalse(PoseWire.nearby("overworld","nether",0,48));assertFalse(PoseWire.nearby("overworld","overworld",49*49,48));assertFalse(PoseWire.nearby("overworld","overworld",Double.NaN,48));}
+}

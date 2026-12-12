@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "studio.voxel.capture.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "PlayerModelMixin",
+    "CameraMixin",
+    "AdvancementMixin",
+    "StudioFrameMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

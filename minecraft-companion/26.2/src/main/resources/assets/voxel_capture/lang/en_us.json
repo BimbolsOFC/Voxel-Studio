@@ -1,0 +1,10 @@
+{
+  "key.category.voxel_capture.controls": "Voxel Capture",
+  "key.voxel_capture.settings": "Voxel Capture settings",
+  "key.voxel_capture.toggle": "Toggle motion capture",
+  "key.voxel_capture.recenter": "Recenter head",
+  "key.voxel_capture.camera": "Toggle cinematic camera",
+  "key.voxel_capture.preset": "Switch camera preset",
+  "key.voxel_capture.expressions": "Toggle reactive expressions",
+  "key.voxel_capture.emergency": "Emergency tracking disable"
+}

@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "voxel_capture",
+  "version": "${version}",
+  "name": "Voxel Capture Companion",
+  "description": "Optional visual-only local Minecraft motion capture for Voxel Studio.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "studio.voxel.capture.VoxelClient"
+    ],
+    "cpmapi": [
+      "studio.voxel.capture.CpmBridge"
+    ]
+  },
+  "mixins": [
+    "voxel-capture.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "cpm": ">=0.6.27"
+  },
+  "license": "MIT"
+}

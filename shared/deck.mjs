@@ -1,0 +1,5 @@
+const choices={obs:['recordStart','recordStop','streamStart','streamStop'],expression:['Auto','Neutral','Happy','Angry','Sad','Surprised','Confused','Embarrassed','Laughing','Sleeping'],animation:['Idle','Wave','Dance','Laugh','Surprise'],camera:['head','upper','half','full'],minecraftCamera:['gameplay','front','third','shoulder','orbit','fixed','studio'],background:['studio','transparent','green','color']};
+const simple=['recenter','tracking','mute','avatarNext','sceneNext','obsSceneNext'];
+export const deckChoices=choices;
+export function parseDeckCommand(input){if(!input||typeof input!=='object'||Array.isArray(input)||typeof input.kind!=='string')return null;const allowed=Object.hasOwn(choices,input.kind)?choices[input.kind]:null;if(Object.keys(input).some(k=>k!=='kind'&&k!=='value'))return null;if(allowed&&allowed.includes(input.value))return {kind:input.kind,value:input.value};if(simple.includes(input.kind)&&!Object.hasOwn(input,'value'))return {kind:input.kind};return null;}
+export function validDeckId(id){return typeof id==='string'&&/^[a-zA-Z0-9-]{16,64}$/.test(id);}

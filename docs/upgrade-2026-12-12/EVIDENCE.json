@@ -1,0 +1,251 @@
+{
+  "date": "2026-12-12",
+  "version": "1.3.0",
+  "status": "local unsigned candidate; full upgrade incomplete; unpublished",
+  "fullUpgradeComplete": false,
+  "releaseApproved": false,
+  "applicationTests": 136,
+  "nodeTests": 60,
+  "javaTests": {
+    "26.2": 29,
+    "26.3": 29,
+    "legacy": 15
+  },
+  "typescript": "pass",
+  "productionBuild": "pass",
+  "browser": {
+    "editor-browser.log": {
+      "checks": [
+        "named transforms and visibility update actual saved state and real WebGL pixels",
+        "duplication, stable selection and hierarchy reordering work",
+        "remove and scene undo/redo restore hierarchy contents",
+        "clicking the actual rendered decoration selects it and empty preview clears selection",
+        "literal text, placement and size reach the actual authenticated clean output without editor UI",
+        "validated local raster image decodes in preview and clean output",
+        "image visibility and overlay draw ordering synchronize with output",
+        "hierarchy, text and raster media survive scene preset storage and renderer reload"
+      ],
+      "cameraOpened": false,
+      "microphoneOpened": false,
+      "limitations": "Real local renderer and authenticated browser output. Actual OBS application and physical tracking not opened."
+    },
+    "calibration-browser.log": {
+      "checks": [
+        "seated full dialog collects independent fresh head/body/face samples and preserves arm solver/gaze/blink",
+        "standing full dialog collects independent fresh head/body/face samples and preserves arm solver/gaze/blink",
+        "face-only calibration succeeds without head or body rotation channels",
+        "cached pose cannot satisfy a new face calibration and failure leaves controls retryable"
+      ],
+      "physicalCapture": false,
+      "limitation": "Actual production dialogs and authenticated pose transport, using simulated rotations/coefficient packets. No physical camera, posture or expression accuracy claim."
+    },
+    "cpm-mapping-browser.log": {
+      "checks": [
+        "more than 60 face/finger coefficients traverse the real authenticated pipeline without phantom joints or model-neutral data",
+        "visual finger-layer mapping updates actual shared Minecraft configuration and the advanced editor",
+        "invalid layer names are rejected and removal synchronizes with actual configuration"
+      ],
+      "physicalCapture": false,
+      "authoredCpmModelTested": false,
+      "limitation": "Actual production UI/relay using simulated coefficient packets. Curl geometry and Java channels have independent unit tests; no physical hand/model accuracy claim."
+    },
+    "avatars-browser.log": {
+      "checks": [
+        "legacy presets load with real thumbnails and favorites/search/model filters persist",
+        "model duplication copies actual fixture bytes and rename/delete atomically remove metadata and bytes without loading a fake model",
+        "real configured avatar hotkey cycles same-name presets by ID and retains distinct tracking settings",
+        "favorites, renamed/deleted library and active tracking settings survive renderer reload"
+      ],
+      "physicalCapture": false,
+      "realGlbModelLoaded": false,
+      "limitation": "Fixture model bytes are only copied/deleted, never passed to the GLB renderer."
+    }
+  },
+  "native": {
+    "result": "PASS",
+    "bridge": {
+      "version": "1.3.0",
+      "node": "undefined",
+      "hasInstaller": true
+    },
+    "packaged": {
+      "appVersion": "1.3.0",
+      "packageName": "voxel-studio",
+      "jars": [
+        {
+          "version": "26.2",
+          "file": "voxel-capture-fabric-26.2-1.3.0.jar",
+          "size": 89613,
+          "hash": "66793ced4cf0f924e4819de70f4c2737e36a13d146e2aab36b38147695b7aaeb",
+          "expected": "66793ced4cf0f924e4819de70f4c2737e36a13d146e2aab36b38147695b7aaeb"
+        },
+        {
+          "version": "26.3",
+          "file": "voxel-capture-fabric-26.3-1.3.0.jar",
+          "size": 89604,
+          "hash": "fd010a53d95e8b6dc6ecc5dd995bd7f6430ae57abc4510c2aa5249fdec4499d9",
+          "expected": "fd010a53d95e8b6dc6ecc5dd995bd7f6430ae57abc4510c2aa5249fdec4499d9"
+        },
+        {
+          "version": "1.21.1",
+          "file": "voxel-capture-fabric-1.21.1-1.3.0.jar",
+          "size": 47345,
+          "hash": "ae88e64e5782aa2920622bf0b7e866bacb4456c4abdd7b134c8e4437d7522a70",
+          "expected": "ae88e64e5782aa2920622bf0b7e866bacb4456c4abdd7b134c8e4437d7522a70"
+        }
+      ]
+    },
+    "migration": {
+      "name": "Recovered fixture",
+      "gainsDefaulted": true,
+      "offsetPreserved": true,
+      "calibrationPreserved": true,
+      "relaunchSameOrigin": true
+    },
+    "discovery": {
+      "count": 26,
+      "supported": [
+        "26.2",
+        "26.3",
+        "1.21.1"
+      ]
+    },
+    "outputIsolation": {
+      "bridge": "undefined",
+      "node": "undefined"
+    },
+    "windows": [
+      {
+        "output": true,
+        "node": false,
+        "sandbox": true,
+        "contextIsolation": true,
+        "preload": false
+      },
+      {
+        "output": false,
+        "node": false,
+        "sandbox": true,
+        "contextIsolation": true,
+        "preload": false
+      }
+    ],
+    "cameraOpened": false,
+    "microphoneOpened": false,
+    "realInstanceModified": false,
+    "actualInstallerExecuted": false
+  },
+  "packagedObsFixture": {
+    "result": "PASS",
+    "checks": [
+      "optional desktop integration never connects or starts recording/streaming automatically",
+      "real native IPC and controls authenticate, start fixture recording and switch its actual protocol scene",
+      "real Windows safeStorage encrypts remembered credentials in the disposable native profile",
+      "authenticated paired-phone OBS command crosses the real relay/desktop bridge and receives actual confirmation",
+      "incoming OBS output events update the real desktop state",
+      "disconnect clears controls and offline commands fail without replay"
+    ],
+    "realObsApplication": false,
+    "realRecording": false,
+    "realStreaming": false,
+    "fixture": "local protocol-5 server, isolated native app/profile",
+    "windowsEncryptionVerified": true,
+    "actualCameraOpened": false
+  },
+  "packagedDiagnostics": {
+    "result": "PASS",
+    "checks": [
+      "real native CPU/RAM metrics reach the diagnostics UI with explicit unavailable GPU status",
+      "safe startup skips the normal app, invalid imported model and tracking while preserving settings/calibration/asset bytes",
+      "native safe-mode guards reject OBS/Minecraft/output commands and global hotkeys without contacting optional integrations",
+      "real diagnostic download contains only allowlisted telemetry and omits fixture credentials, settings, asset content and paths"
+    ],
+    "actualCameraOpened": false,
+    "physicalTrackingTested": false,
+    "realObsApplication": false,
+    "savedDataPreserved": true
+  },
+  "packagedSourceFilesVerified": 28,
+  "installerSignature": "NotSigned",
+  "presentation": {
+    "slides": 15,
+    "pdf_pages": 15,
+    "native_connectors": 13,
+    "native_table_slides": [
+      9
+    ],
+    "native_text_runs": 184,
+    "notes_with_native_bullets": 15,
+    "pptx_sha256": "c2174f0568191d2f120c6366bea7990075406483f8ba0fa5c76af0d75ca732b5",
+    "pdf_sha256": "463ed62db6c4615139337b4a615cdefd158d41aa878b1af07a56fd40e6424f3e",
+    "claims": "Package/notes/PDF decoding verified. PowerPoint and Canva UI import not performed. PDF is a static export of the slide renders."
+  },
+  "artifactHashes": {
+    "release/1.3.0-candidate-20261212-r5/Voxel-Studio-Candidate-1.3.0.exe": {
+      "bytes": 120901040,
+      "sha256": "8520d5738f532ad3e14b74c74e5441b4fd2310273afa7002162c19331f4c9db8"
+    },
+    "release/1.3.0-candidate-20261212-r5/win-unpacked/Voxel Studio.exe": {
+      "bytes": 210900992,
+      "sha256": "6109126153cd864775fc7d62ad4262510aa5a760b04703717d29717d2deb3b1b"
+    },
+    "release/1.3.0-candidate-20261212-r5/win-unpacked/resources/app.asar": {
+      "bytes": 42040453,
+      "sha256": "782d4d63a2a0cfe852ebc9d2d9e24f68bd1d9c11b326a50e64690c77ce2fa331"
+    },
+    "public/companions/voxel-capture-fabric-26.2-1.3.0.jar": {
+      "bytes": 89613,
+      "sha256": "66793ced4cf0f924e4819de70f4c2737e36a13d146e2aab36b38147695b7aaeb"
+    },
+    "public/companions/voxel-capture-fabric-26.3-1.3.0.jar": {
+      "bytes": 89604,
+      "sha256": "fd010a53d95e8b6dc6ecc5dd995bd7f6430ae57abc4510c2aa5249fdec4499d9"
+    },
+    "public/companions/voxel-capture-fabric-1.21.1-1.3.0.jar": {
+      "bytes": 47345,
+      "sha256": "ae88e64e5782aa2920622bf0b7e866bacb4456c4abdd7b134c8e4437d7522a70"
+    },
+    "docs/upgrade-2026-12-10/presentation/VoxelStudio-Presentation.pptx": {
+      "bytes": 638481,
+      "sha256": "c2174f0568191d2f120c6366bea7990075406483f8ba0fa5c76af0d75ca732b5"
+    },
+    "docs/upgrade-2026-12-10/presentation/VoxelStudio-Presentation.pdf": {
+      "bytes": 1119251,
+      "sha256": "463ed62db6c4615139337b4a615cdefd158d41aa878b1af07a56fd40e6424f3e"
+    }
+  },
+  "rawEvidenceSha256": {
+    "work/final-pass-20261212/final-app-tests.log": "485958e7dd776fa08f9bc29f27436268920cf5b7697df795cc27df9903d25abf",
+    "work/final-pass-20261212/final-node-tests-native.log": "a26473ccf07d4da8930f2052a5692c87dc96c54ed1d59383c0768996966332bb",
+    "work/final-pass-20261212/final-typescript.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/final-pass-20261212/final-build.log": "d0f173298c48b2f8b0e78feaaba4489ed9935da7edae5e1f944b18a21f958b94",
+    "work/final-pass-20261212/fabric-262-build.log": "1f05f4035c4a025d00eab574e2071f37ecab796facd07d443001af1d69be5b53",
+    "work/final-pass-20261212/fabric-263-build.log": "065cb967fb087029cabb49aa244db4dc7335bf15e5b36e5069ac4547b40ee80f",
+    "work/final-pass-20261212/legacy-build.log": "8c20df04517019cf36570c7a7048ff08746f088a79a7495ec14509946be17830",
+    "work/final-pass-20261212/final-262-compatibility.log": "0114f8de865a3d8b28cf44f612e13b2b49e80beb8c44ddc4367de002b9068e8c",
+    "work/final-pass-20261212/final-263-compatibility.log": "626ba5cdb30c6e67f2df6960f2927fca34799cc626d348360126d17c70f18ab1",
+    "work/final-pass-20261212/final-java-262-transport-native.log": "eb049900ee9b842d243069fd080acccaf13c287bdc9d2726a3865c4fb9a88077",
+    "work/final-pass-20261212/final-java-263-transport-native.log": "6ad32fbb8afd67c6554e49c3c116ef01d5a113ee65765244ccc4049c7c1c2ee6",
+    "work/final-pass-20261212/obs-race-reproduction.log": "e07182378859785a66db83a812e86409c977bb85c43dc6ea20b0d116ba141db3",
+    "work/final-pass-20261212/obs-race-tests.log": "e6d1b19ecbd08413d02408676c0c8affae440a39cdc80eab7379d5e661c3898c",
+    "work/final-pass-20261212/editor-browser.log": "7568c07015866c4ee07852f56900cba865d9ed14d7c1c5a1989e8e9363304888",
+    "work/final-pass-20261212/calibration-browser.log": "0aabd2e7bf964fd883d8fa044614283c76353bafb865bb3a3a184eb731cc1028",
+    "work/final-pass-20261212/cpm-mapping-browser.log": "3927e919806b6328ebbdb75ced37ab78f7b0ff0005c7ec58326653a42ad3b378",
+    "work/final-pass-20261212/avatars-browser.log": "cac04236a4a0512cff54691f750e03e27c9a3d06da90b4d1a5ffa9cf3aa00007",
+    "work/final-pass-20261212/final-candidate-package-r5.log": "366216e4663eb633a60f5dea0d75a9251d60889f2ab78d0596a3f51e662bce6c",
+    "work/final-pass-20261212/packaged-source-integrity.json": "18b197c06b48b9ec20d49b3057406c7f1eef5e96c8d85459a508a00587a591ea",
+    "work/final-pass-20261212/installer-signature-status.json": "951401edf169df5890de3af5fb31732cc4b885163e0f12dc6988c71b8caf0f9d",
+    "work/final-pass-20261212/obs-packaged-r5-result.json": "09e89e99b0eae55b1ed31d2f9c2b0e3e3e7ec746f905f8dc83df40369c69d81a",
+    "work/final-pass-20261212/diagnostics-packaged-r5-result.json": "85fad0d211080cef0e3f29c847d53478079e3f0d35f9e1c0a984daa2bb4efe98",
+    "work/final-pass-20261212/presentation/delivery-checks.json": "586612237171d76d464cbd759e5fa880e83ac43ed1e762d96ceeaf6b27988a00",
+    "work/final-pass-20261212/presentation/validation-r4.json": "198345949b9b35874ffa9d523f7050e6bd3813fbdf327f098f395b981e674287"
+  },
+  "limits": [
+    "No physical smartphone/webcam, authored CPM model, GLB finger-bone mapping, shader pack/world gameplay, actual OBS application or two-player acceptance pass.",
+    "Native candidate tests use disposable profiles. Actual NSIS installation/upgrade was not executed.",
+    "GPU utilization is unavailable; real native CPU/RAM telemetry is not a target-hardware benchmark.",
+    "Editable PPTX package/notes/rendering/reimport and PDF decoding passed; Canva/PowerPoint UI import remains untested.",
+    "Interface verification covers listed workflows, not every existing control or original requirement."
+  ],
+  "nextImplementation": "Named expression presets: bounded validated import/export and temporary/toggle activation, preserving manual/reactive/automatic priorities. Then transitions/shortcuts, GLB finger mapping, remaining recording/diagnostic requirements."
+}

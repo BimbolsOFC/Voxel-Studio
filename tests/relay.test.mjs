@@ -1,0 +1,30 @@
+import {test,after} from 'node:test';import assert from 'node:assert/strict';import {once} from 'node:events';import {WebSocket} from 'ws';import {createRelay} from '../server/index.mjs';
+const relay=await createRelay({port:0});const base=`http://127.0.0.1:${relay.port}`;after(()=>relay.close());
+test('expanded face/finger packets remain bounded and reject malformed confidence',async()=>{const res=await fetch(base+'/api/session'),s=await res.json(),studio=await socket(s.studioToken);await once(studio,'message');const viewer=await socket(s.viewerToken);await once(viewer,'message');const packets=[];viewer.on('message',raw=>{const m=JSON.parse(raw);if(m.type==='pose')packets.push(m.pose);});const pose={time:4242,valid:true,confidence:1,rotation:{},position:[0,0,0],face:Object.fromEntries(Array.from({length:66},(_,i)=>['channel'+i,.2])),gestures:{left:'None',right:'None'}};studio.send(JSON.stringify({type:'pose',pose,mic:0}));await new Promise((resolve,reject)=>{let i=0;const timer=setInterval(()=>{if(packets.length){clearInterval(timer);resolve();}else if(i++>100){clearInterval(timer);reject(Error('Finger packet missing'));}},10);});assert.equal(Object.keys(packets[0].face).length,66);for(const malformed of [{...pose,time:4243,confidence:2},{...pose,time:4244,face:Object.fromEntries(Array.from({length:97},(_,i)=>['channel'+i,.1]))},{...pose,time:4245,face:[]}])studio.send(JSON.stringify({type:'pose',pose:malformed,mic:0}));await new Promise(r=>setTimeout(r,60));assert.deepEqual(packets.map(p=>p.time),[4242]);studio.close();viewer.close();});
+const request=async(path,options)=>{const res=await fetch(base+path,options);return {status:res.status,data:await res.json()};};
+async function socket(token){const ws=new WebSocket(base.replace('http','ws')+'/relay',{origin:base});await once(ws,'open');ws.send(JSON.stringify({type:'auth',token}));return ws;}
+test('stage 7 · session keys, authorized overlay synchronization, reconnection snapshot',async()=>{
+  const {data:session}=await request('/api/session');assert.ok(session.studioToken);assert.notEqual(session.studioToken,session.viewerToken);
+  const studio=await socket(session.studioToken);await once(studio,'message');const overlay=await socket(session.viewerToken);await once(overlay,'message');
+  const state=once(overlay,'message');studio.send(JSON.stringify({type:'state',settings:{name:'Tracked skin'},expression:'Happy',animation:'Wave',assets:{}}));const [raw]=await state;assert.equal(JSON.parse(raw).settings.name,'Tracked skin');
+  const pose=once(overlay,'message');studio.send(JSON.stringify({type:'pose',pose:{time:1,valid:true,confidence:1,rotation:{head:[0,0,0,1]},position:[0,0,0],face:{jawOpen:.5},gestures:{left:'None',right:'Peace'}},mic:.7}));const [p]=await pose;assert.equal(JSON.parse(p).pose.face.jawOpen,.5);assert.equal(JSON.parse(p).mic,.7);
+  overlay.close();const reconnected=await socket(session.viewerToken);const packets=[];await new Promise(resolve=>{reconnected.on('message',raw=>{packets.push(JSON.parse(raw));if(packets.some(p=>p.type==='state'))resolve();});});assert.ok(packets.some(p=>p.settings?.name==='Tracked skin'));reconnected.close();studio.close();
+});
+test('stage 7 · rejects invalid session tokens and hostile origins',async()=>{
+  const invalid=await socket('wrong');const [code]=await once(invalid,'close');assert.equal(code,4003);
+  const res=await request('/api/session',{headers:{Origin:'https://hostile.example'}});assert.equal(res.status,403);
+  assert.equal((await request('/api/assets/missing')).status,403);
+});
+test('stage 8 · phone pairing cannot downgrade to plain HTTP',async()=>{const res=await request('/api/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:'123456'})});assert.equal(res.status,400);await assert.rejects(createRelay({port:0,host:'0.0.0.0'}),/requires/);});
+test('stage 9 · asset uploads require studio privileges and viewers can read but cannot upload',async()=>{
+  const {data:s}=await request('/api/session');const upload=await request('/api/assets',{method:'POST',headers:{Authorization:'Bearer '+s.studioToken,'Content-Type':'image/png'},body:Buffer.from([1,2,3])});assert.equal(upload.status,200);const file=await fetch(base+'/api/assets/'+upload.data.id,{headers:{Authorization:'Bearer '+s.viewerToken}});assert.deepEqual(new Uint8Array(await file.arrayBuffer()),new Uint8Array([1,2,3]));const blocked=await request('/api/assets',{method:'POST',headers:{Authorization:'Bearer '+s.viewerToken},body:'bad'});assert.equal(blocked.status,403);
+});
+test('rework · OBS and read-only Minecraft clients receive the identical 20-joint packet',async()=>{
+  const {data:s}=await request('/api/session');const studio=await socket(s.studioToken);await once(studio,'message');const observer=await socket(s.viewerToken);await once(observer,'message');const minecraft=await socket(s.minecraftToken);await once(minecraft,'message');
+  const names=['head','neck','torso','pelvis','leftShoulder','rightShoulder','leftArm','rightArm','leftElbow','rightElbow','leftWrist','rightWrist','leftHip','rightHip','leftLeg','rightLeg','leftKnee','rightKnee','leftAnkle','rightAnkle'];
+  const pose={time:123,valid:true,confidence:.9,rotation:Object.fromEntries(names.map(name=>[name,[0,0,0,1]])),jointConfidence:Object.fromEntries(names.map(name=>[name,.9])),position:[0,-2,0],face:{jawOpen:.3},gestures:{left:'Open',right:'Peace'}};
+  const waitPose=ws=>new Promise(resolve=>{const handler=raw=>{const m=JSON.parse(raw);if(m.type==='pose'){ws.off('message',handler);resolve(m);}};ws.on('message',handler);});
+  const a=waitPose(observer),b=waitPose(minecraft);studio.send(JSON.stringify({type:'pose',pose,mic:.2}));const [obs,mc]=await Promise.all([a,b]);assert.deepEqual(obs.pose,pose);assert.deepEqual(mc.pose,pose);assert.equal(mc.version,2);
+  assert.equal((await request('/api/assets',{method:'POST',headers:{Authorization:'Bearer '+s.minecraftToken},body:'blocked'})).status,403);
+  studio.close();observer.close();minecraft.close();
+});

@@ -1,0 +1,22 @@
+plugins { id 'fabric-loom' version '1.11.8' }
+version = project.mod_version
+group = project.maven_group
+base { archivesName = project.archives_base_name }
+repositories { mavenCentral(); maven { url = 'https://raw.githubusercontent.com/tom5454/maven/main' } }
+dependencies {
+    minecraft 'com.mojang:minecraft:1.21.1'
+    mappings 'net.fabricmc:yarn:1.21.1+build.3:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.20.1'
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:0.116.18+1.21.1'
+    compileOnly 'com.tom5454.cpm:CustomPlayerModels-API:0.6.27'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+}
+tasks.withType(JavaCompile).configureEach { options.release = 21 }
+java { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21; withSourcesJar() }
+test { useJUnitPlatform() }
+tasks.register('writeSmokeClasspath') { dependsOn testClasses; doLast { file(layout.buildDirectory.file('smoke-classpath.txt')).text = sourceSets.test.runtimeClasspath.asPath } }
+
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand version:project.version } }
+
+// Platform-independent sources are compiled into each installable target JAR.
+sourceSets.main.java.srcDir "common/src/main/java"

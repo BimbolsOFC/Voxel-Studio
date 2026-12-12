@@ -1,0 +1,33 @@
+{
+  "format": "voxel-companions-1",
+  "protocol": 3,
+  "companions": [
+    {
+      "minecraftVersion": "26.2",
+      "modVersion": "1.3.0",
+      "file": "voxel-capture-fabric-26.2-1.3.0.jar",
+      "sha256": "66793ced4cf0f924e4819de70f4c2737e36a13d146e2aab36b38147695b7aaeb",
+      "size": 89613,
+      "java": 25,
+      "loader": "Fabric"
+    },
+    {
+      "minecraftVersion": "26.3",
+      "modVersion": "1.3.0",
+      "file": "voxel-capture-fabric-26.3-1.3.0.jar",
+      "sha256": "fd010a53d95e8b6dc6ecc5dd995bd7f6430ae57abc4510c2aa5249fdec4499d9",
+      "size": 89604,
+      "java": 25,
+      "loader": "Fabric"
+    },
+    {
+      "minecraftVersion": "1.21.1",
+      "modVersion": "1.3.0",
+      "file": "voxel-capture-fabric-1.21.1-1.3.0.jar",
+      "sha256": "ae88e64e5782aa2920622bf0b7e866bacb4456c4abdd7b134c8e4437d7522a70",
+      "size": 47345,
+      "java": 21,
+      "loader": "Fabric"
+    }
+  ]
+}
